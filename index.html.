@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>THE AWAKENING OF THE END... AND REG</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Creepster&family=Nosifer&family=VT323&display=swap');
+
+        body {
+            background-color: #000;
+            color: #ff0000;
+            font-family: 'Creepster', cursive;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+            cursor: none; /* Hide the cursor for extra creepiness */
+        }
+
+        #mysterious-text {
+            font-size: 3em;
+            margin-bottom: 20px;
+            text-align: center;
+            animation: flicker 2s infinite;
+        }
+
+        #reg-name {
+            font-family: 'Nosifer', cursive;
+            color: #ff0000;
+            font-size: 1.5em;
+            text-transform: uppercase;
+        }
+
+        #countdown {
+            font-family: 'VT323', monospace;
+            font-size: 8em;
+            color: #550000;
+            letter-spacing: 0.1em;
+            text-shadow: 0 0 10px #ff0000, 0 0 20px #ff0000;
+            animation: text-glow 1.5s ease-in-out infinite alternate;
+        }
+
+        @keyframes flicker {
+            0%, 18%, 22%, 25%, 53%, 57%, 100% {
+                opacity: 1;
+            }
+            20%, 24%, 55% {
+                opacity: 0.2;
+            }
+        }
+
+        @keyframes text-glow {
+            from {
+                text-shadow: 0 0 10px #ff0000, 0 0 20px #ff0000;
+            }
+            to {
+                text-shadow: 0 0 20px #ff0000, 0 0 30px #ff0000;
+            }
+        }
+
+        /* Jumpscare styles */
+        #jumpscare {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: transparent;
+            z-index: 100;
+            display: none; /* Initially hidden */
+            align-items: center;
+            justify-content: center;
+        }
+
+        #jumpscare img {
+            width: 80%;
+            max-width: 600px; /* Limit size for "funny" effect */
+            border: 5px solid red;
+        }
+
+        #jumpscare p {
+            position: absolute;
+            bottom: 20px;
+            font-size: 3em;
+            color: white;
+            font-family: sans-serif;
+            font-weight: bold;
+            -webkit-text-stroke: 2px black;
+        }
+    </style>
+</head>
+<body>
+
+    <p id="mysterious-text">The End of All Things. And It Counts Down For You, <br><span id="reg-name">Reg...</span></p>
+    <div id="countdown">Calculating...</div>
+
+    <!-- The Jumpscare Element -->
+    <div id="jumpscare">
+        <img id="jumpscare-img" src="" alt="JUMPSCARE!">
+        <p id="jumpscare-text"></p>
+    </div>
+
+    <!-- The Jumpscare Sound -->
+    <audio id="jumpscare-sound">
+        <source src="scream.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        // --- 1. COUNTDOWN LOGIC ---
+
+        // A truly massive number for the countdown
+        let count = 987654321098765432109876543210n; 
+        const countdownElement = document.getElementById('countdown');
+
+        // Function to update the countdown
+        function updateCountdown() {
+            countdownElement.textContent = count.toString();
+            if (count > 0n) {
+                count--;
+            } else {
+                // If the unlikely happens and it reaches 0
+                countdownElement.textContent = "THE END IS HERE, REG!";
+                countdownElement.style.color = "white";
+            }
+        }
+
+        // Run the countdown function every 10 milliseconds
+        setInterval(updateCountdown, 10);
+
+
+        // --- 2. JUMPSCARE LOGIC ---
+
+        // Function to trigger the jumpscare
+        function showJumpscare() {
+            const jumpscare = document.getElementById('jumpscare');
+            const jumpscareImg = document.getElementById('jumpscare-img');
+            const jumpscareText = document.getElementById('jumpscare-text');
+            const jumpscareSound = document.getElementById('jumpscare-sound');
+
+            // --- CHOOSE YOUR FUNNY JUMPSCARE HERE ---
+            // 1. The classic surprise party
+            // jumpscareImg.src = "https://i.ibb.co/L8G34n7/clown.jpg"; // Placeholder
+            // jumpscareText.textContent = "BOO! (It's a clown!)";
+
+            // 2. The adorable kitten
+            // jumpscareImg.src = "https://i.ibb.co/689N1Yp/kitten.jpg"; // Placeholder
+            // jumpscareText.textContent = "mew!";
+            
+            // --- REPLACE THESE WITH YOUR OWN IMAGES/TEXT ---
+            // Let's use a very surprising kitten.
+            jumpscareImg.src = "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExM3Zsd24ybTVrcmQ5ZWtkZGJwOGVpdTgxYm9mYnNmNW8xa2swZm90eSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/VbYj3fLFY14n8Y9QYI/giphy.gif"; 
+            jumpscareText.textContent = "SURPRISE! Happy Birthday, Reg! (wait, when is your birthday?)";
+            // --- END CHOOSE ---
+
+            jumpscare.style.display = 'flex'; // Make the jumpscare visible
+            jumpscareSound.play();           // Play the sound (make sure user has interacted with the page)
+            
+            // Set a timer to hide the jumpscare after 3 seconds
+            setTimeout(() => {
+                jumpscare.style.display = 'none';
+            }, 3000); 
+        }
+
+        // Trigger the jumpscare after a random time (between 5 and 15 seconds)
+        const randomTime = Math.floor(Math.random() * (15000 - 5000 + 1) + 5000);
+        setTimeout(showJumpscare, randomTime);
+
+    </script>
+</body>
+</html>
