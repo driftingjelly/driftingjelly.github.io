@@ -70,7 +70,7 @@
             left: 0;
             width: 100vw;
             height: 100vh;
-            background-color: rgba(255, 255, 255, 0.95);
+            background-color: rgba(0, 0, 0, 0.95);
             z-index: 999;
             display: none;
             flex-direction: column;
@@ -81,17 +81,20 @@
         #jumpscare img {
             max-width: 80%;
             max-height: 60vh;
-            border: 8px solid red;
-            box-shadow: 0 0 30px black;
+            border: 5px solid red;
+            box-shadow: 0 0 30px red;
+            border-radius: 12px;
         }
 
         #jumpscare-text {
             font-size: 3em;
-            color: #000;
-            font-family: sans-serif;
+            color: #ff0000;
+            font-family: 'VT323', monospace;
             font-weight: 900;
-            margin-top: 20px;
+            margin-top: 25px;
             text-align: center;
+            letter-spacing: 2px;
+            text-shadow: 0 0 10px red;
         }
     </style>
 </head>
@@ -103,8 +106,8 @@
 
     <!-- The Funny Jumpscare -->
     <div id="jumpscare">
-        <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExM3Zsd24ybTVrcmQ5ZWtkZGJwOGVpdTgxYm9mYnNmNW8xa2swZm90eSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/VbYj3fLFY14n8Y9QYI/giphy.gif" alt="Surprise Cat">
-        <div id="jumpscare-text">BOO! DID I SCARE YOU, REG?! 🐱</div>
+        <img src="https://i.imgur.com/83p1XbK.jpeg" alt="Surprise">
+        <div id="jumpscare-text">More is on the way, be prepared.</div>
     </div>
 
     <script>
@@ -115,12 +118,12 @@
         function updateCountdown() {
             countdownElement.textContent = count.toString();
             if (count > 0n) {
-                count -= 123456789n; // Drops rapidly
+                count -= 123456789n; 
             }
         }
         setInterval(updateCountdown, 20);
 
-        // Sound synthesizer for the jumpscare (No external sound file needed!)
+        // Sound synthesizer for the jumpscare
         function playFunnyScarySound() {
             try {
                 const ctx = new (window.AudioContext || window.webkitAudioContext)();
@@ -161,9 +164,9 @@
             }, 4000);
         }
 
-        // Trigger jumpscare on click OR automatically after 6 seconds
+        // Trigger jumpscare on click OR automatically after 5 seconds
         document.body.addEventListener('click', triggerJumpscare);
-        setTimeout(triggerJumpscare, 6000);
+        setTimeout(triggerJumpscare, 5000);
     </script>
 </body>
 </html>
